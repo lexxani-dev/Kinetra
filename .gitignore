@@ -1,0 +1,6 @@
+# VS Code
+*.code-workspace
+.vscode/
+
+# PlatformIO
+.pio/
