@@ -3,6 +3,18 @@
 #include <cstddef>
 #include <cassert>
 
+/**
+ * @brief Generic fixed-capacity ring buffer with automatic overwriting
+ *        of the oldest element when full.
+ *
+ * Provides constant-time insertion and random access in chronological
+ * order. All elements are stored in a fixed-size internal array.
+ *
+ * @tparam T        Type of the stored elements.
+ * @tparam Capacity Maximum number of elements. Must be greater than zero.
+ *
+ * @note Index 0 refers to the oldest stored element.
+ */
 template <typename T, std::size_t Capacity>
 class RingBuffer {
     static_assert(Capacity > 0, "Capacity must be greater than zero");
