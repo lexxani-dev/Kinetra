@@ -176,6 +176,23 @@ void test_capacity_one_overwrite(void) {
     TEST_ASSERT_TRUE(buffer.full());
 }
 
+void test_push_copies_struct(void) {
+    // Arrange
+    struct TestEntry {
+        char message[6];
+    };
+
+    RingBuffer<TestEntry, 3> buffer{};
+    TestEntry entry{"Hello"};
+
+    // Act
+    buffer.push(entry);
+    entry.message[0] = 'Y';
+
+    //Assert
+    TEST_ASSERT_EQUAL_STRING("Hello", buffer.at(0).message);    
+}
+
 int main(void) {
     UNITY_BEGIN();
 
@@ -189,6 +206,7 @@ int main(void) {
     RUN_TEST(test_reuse_after_clear);
     RUN_TEST(test_capacity_one);
     RUN_TEST(test_capacity_one_overwrite);
+    RUN_TEST(test_push_copies_struct);
 
     return UNITY_END();
 }
