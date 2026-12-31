@@ -40,4 +40,24 @@ namespace diagnostics {
      * @warning Active hardware peripherals may continue operating.
      */
     [[noreturn]] void fatalError(const char* message);
+
+    /**
+     * @brief Prints all buffered log entries to the serial interface
+     *        in chronological order (FiFo).
+     * 
+     * @pre The diagnostics module must be initialized.
+     * @note The buffer remains unchanged after this operation.
+     * @note Time complexity is O(n), where n is the number of entries.
+     */
+    void dump();
+
+    /**
+     * @brief Processes incomig diagnostics commands from the
+     *        serial interface
+     * 
+     * @pre The diagnostics module must be initialized.
+     * @note Call periodically from the main loop.
+     * @see dump()
+     */
+    void update();
 }
