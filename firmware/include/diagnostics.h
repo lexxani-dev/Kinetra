@@ -12,13 +12,10 @@ namespace diagnostics {
     *
     * @param baudRate Serial communication speed in bits per second.
     *                 Defaults to 115200.
-    * @param timeoutMs Maximum waiting time for a serial connection
-    *                  in milliseconds. 
-    *                  Defaults to 3000.
     *
-    * @note The timeout ensures that execution continues without a connected host.
+    * @note Initialization is non-blocking with respect to host connectivity.
     */
-    void init(uint32_t baudRate = 115200, uint32_t timeoutMs = 3000);
+    void init(uint32_t baudRate = 115200);
 
     /**
      * @brief Prints an informational message to the serial interface,
