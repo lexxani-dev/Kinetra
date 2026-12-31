@@ -1,3 +1,6 @@
+// Copyright 2026 Daniel Dausend
+// SPDX-License-Identifier: Apache-2.0
+
 #include <unity.h>
 #include "ring_buffer.h"
 

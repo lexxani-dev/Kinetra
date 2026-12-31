@@ -1,3 +1,6 @@
+// Copyright 2026 Daniel Dausend
+// SPDX-License-Identifier: Apache-2.0
+
 #pragma once
 
 #include <stdint.h>
@@ -43,7 +46,7 @@ namespace diagnostics {
 
     /**
      * @brief Prints all buffered log entries to the serial interface
-     *        in chronological order (FiFo).
+     *        in chronological order, starting with the oldest entry.
      * 
      * @pre The diagnostics module must be initialized.
      * @note The buffer remains unchanged after this operation.

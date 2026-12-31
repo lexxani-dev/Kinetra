@@ -1,3 +1,8 @@
+// Copyright 2026 Daniel Dausend
+// SPDX-License-Identifier: Apache-2.0
+
+#pragma once
+
 #pragma once
 
 #include <cstddef>
