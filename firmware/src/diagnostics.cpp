@@ -53,15 +53,22 @@ namespace diagnostics {
         std::snprintf(entry.message, sizeof(entry.message), "%s", message);
         entry.level = LogLevel::INFO;
 
-        Serial.printf("[%" PRIu32 " ms] [%s] %s\n", entry.timestampMs, toString(entry.level), entry.message);
         logBuffer.push(entry);
+        Serial.printf("[%" PRIu32 " ms] [%s] %s\n", entry.timestampMs, toString(entry.level), entry.message);
     }
 
     void fatalError(const char* message) {
+        LogEntry entry{};
+        entry.timestampMs = millis();
+
+        std::snprintf(entry.message, sizeof(entry.message), "%s", message);
+        entry.level = LogLevel::ERROR;
+
+        logBuffer.push(entry);
+
         while(true) {
-            Serial.print("[ERROR] ");
-            Serial.println(message);
+            Serial.printf("[%" PRIu32 " ms] [%s] %s\n", entry.timestampMs, toString(entry.level), entry.message);
             delay(1000);
         }
     }
-};
+}
