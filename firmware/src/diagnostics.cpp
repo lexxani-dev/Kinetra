@@ -2,26 +2,59 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #include "diagnostics.h"
+#include "ring_buffer.h"
 #include <Arduino.h>
+#include <cstdio>
+#include <cinttypes>
 
 namespace diagnostics {
 
-    void init(uint32_t baudRate, uint32_t timeoutMs) {
-        Serial.begin(baudRate);
+    namespace {
 
-        const uint32_t start = millis();
+        // Supported log levels 
+        enum class LogLevel : uint8_t {
+            DEBUG,
+            INFO,
+            WARNING,
+            ERROR
+        };
 
-        while (!Serial && millis() - start < timeoutMs)
-        {
-            delay(10);
+        // Buffered log entry
+        struct LogEntry {
+            uint32_t timestampMs;       // Milliseconds since system startup
+            LogLevel level;
+            char message[128];          // 128 bytes including null terminator
+        };
+
+        // Circular buffer for recent log entries
+        RingBuffer<LogEntry, 16> logBuffer{};
+
+        // Convert LogLevel into string
+        const char* toString(LogLevel level) {
+            switch (level) {
+                case LogLevel::INFO:    return "INFO";
+                case LogLevel::DEBUG:   return "DEBUG";
+                case LogLevel::ERROR:   return "ERROR";
+                case LogLevel::WARNING: return "WARNING";
+            }
+            return "UNKNOWN";
         }
-
-        delay(3000); // Temporary debugging delay
+        
+    }
+    
+    void init(uint32_t baudRate) {
+        Serial.begin(baudRate);
     }
 
     void info(const char* message) {
-        Serial.print("[INFO] ");
-        Serial.println(message);
+        LogEntry entry{};
+        entry.timestampMs = millis();
+
+        std::snprintf(entry.message, sizeof(entry.message), "%s", message);
+        entry.level = LogLevel::INFO;
+
+        Serial.printf("[%" PRIu32 " ms] [%s] %s\n", entry.timestampMs, toString(entry.level), entry.message);
+        logBuffer.push(entry);
     }
 
     void fatalError(const char* message) {
@@ -31,4 +64,4 @@ namespace diagnostics {
             delay(1000);
         }
     }
-}
+};
