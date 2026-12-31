@@ -27,6 +27,5 @@ void setup() {
 }
 
 void loop() {
-  diagnostics::info("ESP32 is running.");
-  delay(1000);
+  
 }

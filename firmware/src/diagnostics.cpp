@@ -75,4 +75,11 @@ namespace diagnostics {
             delay(1000);
         }
     }
+
+    void dump() {
+        for (size_t i = 0; i < logBuffer.size(); i++)
+        {
+            printEntry(logBuffer.at(i));
+        }
+    }
 }
