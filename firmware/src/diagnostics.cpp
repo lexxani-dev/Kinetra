@@ -82,4 +82,31 @@ namespace diagnostics {
             printEntry(logBuffer.at(i));
         }
     }
+
+    void update() {
+        const int byte = Serial.read();
+
+        if (byte == -1) {
+            return;
+        }
+
+        switch (byte)
+        {
+        case 'L':                               // Flush logBuffer
+            diagnostics::dump();
+            break;
+
+        case 'C':                               // Clear logBuffer
+            diagnostics::logBuffer.clear();
+            break;
+        /*
+        case 'H':                               // Show commands
+            diagnostics::showCommands();
+            break;
+        */
+        
+        default:
+            break;
+        }
+    }
 }
