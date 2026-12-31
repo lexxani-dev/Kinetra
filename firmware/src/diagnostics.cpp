@@ -39,6 +39,10 @@ namespace diagnostics {
             }
             return "UNKNOWN";
         }
+
+        void printEntry(const LogEntry& entry) {
+            Serial.printf("[%" PRIu32 " ms] [%s] %s\n", entry.timestampMs, toString(entry.level), entry.message);
+        }
         
     }
     
@@ -54,7 +58,7 @@ namespace diagnostics {
         entry.level = LogLevel::INFO;
 
         logBuffer.push(entry);
-        Serial.printf("[%" PRIu32 " ms] [%s] %s\n", entry.timestampMs, toString(entry.level), entry.message);
+        printEntry(entry);
     }
 
     void fatalError(const char* message) {
@@ -67,7 +71,7 @@ namespace diagnostics {
         logBuffer.push(entry);
 
         while(true) {
-            Serial.printf("[%" PRIu32 " ms] [%s] %s\n", entry.timestampMs, toString(entry.level), entry.message);
+            printEntry(entry);
             delay(1000);
         }
     }
