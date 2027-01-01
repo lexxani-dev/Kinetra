@@ -92,7 +92,7 @@ namespace diagnostics {
 
         switch (byte)
         {
-        case 'L':                               // Flush logBuffer
+        case 'L':                               // Print logBuffer
             diagnostics::dump();
             break;
 
