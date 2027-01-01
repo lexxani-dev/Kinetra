@@ -27,5 +27,6 @@ void setup() {
 }
 
 void loop() {
-  
+  diagnostics::update();
+  delay(2000);
 }
