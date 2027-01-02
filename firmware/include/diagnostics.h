@@ -28,6 +28,19 @@ namespace diagnostics {
     void info(const char* message);
 
     /**
+     * @brief Reports a non-fatal error to the serial interface
+     *        and stores it in the diagnostic ring buffer.
+     *
+     * @param message Null-terminated string containing the error message.
+     *
+     * @pre The diagnostics module must be initialized.
+     * @note Execution continues after the error is reported.
+     * @see fatalError()
+     */
+   void error(const char* message);
+   
+
+    /**
      * @brief Reports a fatal error and blocks further execution 
      *        of the calling task.
      * 

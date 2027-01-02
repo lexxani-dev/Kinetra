@@ -61,6 +61,17 @@ namespace diagnostics {
         printEntry(entry);
     }
 
+    void error(const char* message) {
+        LogEntry entry{};
+        entry.timestampMs = millis();
+        entry.level = LogLevel::ERROR;
+
+        std::snprintf(entry.message, sizeof(entry.message), "%s", message);
+
+        logBuffer.push(entry);
+        printEntry(entry);
+    }
+
     void fatalError(const char* message) {
         LogEntry entry{};
         entry.timestampMs = millis();
